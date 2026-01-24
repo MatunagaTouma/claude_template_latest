@@ -87,15 +87,12 @@ def count_file_lines(file_path: Path) -> int:
 
 def build_structure_message(file_path: Path, line_count: int, structure: str) -> str:
     """構造情報付きのブロックメッセージを生成"""
-    return f"""[BLOCKED] 大きなファイルの読み込み
+    return f"""[BLOCKED] 大きなファイル ({line_count} 行)
 
-{file_path.name}は {line_count} 行あります。
+{file_path.name} の構造:
+{structure}
 
-コンテキストを節約するため、/codex-execute Skillを使用してください。
-または、offsetとlimitパラメータを指定して必要な部分のみ読み込んでください。
-
-## ファイル構造:
-{structure}"""
+offsetとlimitパラメータを指定して必要な部分のみ読み込んでください。"""
 
 
 def execute(tool_data: dict):
