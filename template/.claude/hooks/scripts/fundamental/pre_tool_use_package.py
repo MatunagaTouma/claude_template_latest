@@ -46,8 +46,8 @@ def main():
 
         elif tool_name == "Read":
             debug_log("Starting Read-specific hooks...")
-            from pre_tool_use import pretu_large_file_check
-            pretu_large_file_check.execute(tool_data)
+            from pre_tool_use import pretu_large_file_structure
+            pretu_large_file_structure.execute(tool_data)
 
         # 他のツール用hookはここに追加
 
