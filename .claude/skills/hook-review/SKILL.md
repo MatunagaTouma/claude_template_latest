@@ -30,13 +30,9 @@ try:
     from hook_utils import log_hook_execution, debug_log, get_path_from_config
 
 except ImportError as e:
-    error_msg = f"Failed to import hook_utils: {e}"
-    print(f"[HOOK ERROR] {error_msg}")
-    print(f"[HOOK ERROR] Script: {__file__}")
-    print(f"[HOOK ERROR] sys.path: {sys.path}")
-    sys.stderr.write(f"[HOOK ERROR] {error_msg}\n")
-    sys.stderr.write(f"[HOOK ERROR] Script: {__file__}\n")
-    sys.exit(1)
+    error_msg = f"[HOOK ERROR] Failed to import hook_utils: {e}\nScript: {__file__}"
+    print(error_msg, file=sys.stderr)
+    sys.exit(2)
 ```
 
 ### (ii) 関数構造とエラーハンドリング
