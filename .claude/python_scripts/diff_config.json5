@@ -1,0 +1,46 @@
+{
+  // diff_hook_files.py の設定ファイル
+
+  // template/ にのみ存在するファイル/ディレクトリを無視するか
+  // true: 無視する（差分として表示しない）
+  // false: 差分として表示する
+  "ignore_only_in_template": true,
+
+  // .claude/ にのみ存在するファイル/ディレクトリを無視するか
+  // true: 無視する（差分として表示しない）
+  // false: 差分として表示する
+  "ignore_only_in_source": false,
+
+  // 値の変化を無視するファイル（キーの差分のみチェック）
+  // これらのファイルは、キーの追加/削除のみを差分として表示し、値の変化は無視する
+  "ignore_value_changes": [
+    "hook_counters.json5",
+    "hook_toggle_config.json5"
+  ],
+
+  // 常に無視するファイル/ディレクトリのパターン
+  "always_ignore": {
+    // jsons/ 内のファイル（実行時に生成されるファイル等）
+    "jsons": [
+      "bash_statistics.json5"
+    ],
+
+    // logs/ 内のファイル（すべてのログファイルを無視）
+    "logs": [
+      "*"  // すべてのログファイルを無視
+    ],
+
+    // scripts/ 内のディレクトリ
+    "directories": [
+      "test",
+      "for_this_project"
+    ],
+
+    // fundamental/ 内のファイル
+    "fundamental": [
+      "hook_executions.log",
+      "__pycache__",
+      "*.pyc"
+    ]
+  }
+}

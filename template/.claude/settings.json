@@ -1,0 +1,77 @@
+{
+  "env": {
+    "ENABLE_TOOL_SEARCH": "true"
+  },
+  "permissions": {
+    "deny": [
+      "NotebookEdit",
+      "KillShellQuestion"
+    ]
+  },
+  "plansDirectory": "./.claude/plans",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run python .claude/hooks/scripts/fundamental/session_start_package.py"
+          },
+          {
+            "type": "command",
+            "command": "uv run python .claude/hooks/scripts/obsidian/obsidian_session_start_package.py"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run python .claude/hooks/scripts/fundamental/user_prompt_submit_package.py"
+          },
+          {
+            "type": "command",
+            "command": "uv run python .claude/hooks/scripts/obsidian/obsidian_package.py"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run python .claude/hooks/scripts/fundamental/pre_tool_use_package.py"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run python .claude/hooks/scripts/fundamental/post_tool_use_package.py"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run python .claude/hooks/scripts/fundamental/stop_package.py"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ghq:*)",
+      "Bash(rm:*)",
+      "Bash(git commit:*)",
+      "Bash(git add:*)",
+      "Bash(git push)",
+      "Bash(python:*)",
+      "Bash(uv venv:*)",
+      "Bash(uv init:*)",
+      "Bash(uv add:*)",
+      "Bash(uv run python:*)",
+      "WebSearch",
+      "Bash(git remote set-url:*)",
+      "Skill(hook-review)",
+      "mcp__ide__getDiagnostics",
+      "Bash(git status:*)",
+      "Bash(powershell -ExecutionPolicy Bypass -Command \"[Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime] | Out-Null; Write-Host ''OK''\")",
+      "Bash(powershell -ExecutionPolicy Bypass -Command '\n[Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime] | Out-Null\n$Template = [Windows.UI.Notifications.ToastTemplateType]::ToastText02\n$Xml = [Windows.UI.Notifications.ToastNotificationManager]::GetTemplateContent\\($Template\\)\n$TextNodes = $Xml.GetElementsByTagName\\(\"\"text\"\"\\)\n$TextNodes.Item\\(0\\).AppendChild\\($Xml.CreateTextNode\\(\"\"Test Title\"\"\\)\\) | Out-Null\n$TextNodes.Item\\(1\\).AppendChild\\($Xml.CreateTextNode\\(\"\"Test Message\"\"\\)\\) | Out-Null\n$Toast = [Windows.UI.Notifications.ToastNotification]::new\\($Xml\\)\n$Notifier = [Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier\\(\"\"Claude Code\"\"\\)\n$Notifier.Show\\($Toast\\)\nWrite-Host \"\"Toast sent\"\"\n')",
+      "Bash(powershell -ExecutionPolicy Bypass -Command:*)",
+      "Bash(powershell -Command:*)",
+      "Skill(codex-execute)",
+      "Bash(echo:*)",
+      "Bash(wezterm cli:*)",
+      "Bash(uv sync:*)",
+      "Bash(./focus_wezterm.bat)",
+      "Bash(gh repo create:*)",
+      "Bash(git push:*)",
+      "Bash(git init:*)"
+    ]
+  }
+}

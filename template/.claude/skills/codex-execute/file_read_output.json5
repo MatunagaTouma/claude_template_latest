@@ -1,0 +1,36 @@
+{
+  // ファイル読み込み結果の出力フォーマット
+  // Codexはこのフォーマットに従ってJSON5を出力する
+
+  // ファイルの概要（1-2文、最大200文字）
+  "summary": "string (required, max 200 chars)",
+
+  // 関連するセクション（重要な部分のみ抽出）
+  "relevant_sections": [
+    {
+      // 行番号の範囲
+      "lines": "string (e.g., '10-25')",
+      // セクションの説明（最大100文字）
+      "description": "string (max 100 chars)",
+      // キーワード（検索用）
+      "keywords": ["string"]
+    }
+  ],
+
+  // ファイルの構造情報（オプション）
+  "structure": {
+    // クラス・関数・メソッドのリスト
+    "definitions": [
+      {
+        "type": "string (class|function|method|variable)",
+        "name": "string",
+        "line": "number"
+      }
+    ],
+    // インポート文
+    "imports": ["string"]
+  },
+
+  // 特記事項（エラー、警告、注意点など）
+  "notes": ["string"]
+}

@@ -1,0 +1,53 @@
+{
+  // context7 MCP検索結果の出力フォーマット
+  // Codexはこのフォーマットに従ってJSON5を出力する
+
+  // 検索対象のライブラリ
+  "library": "string (required)",
+
+  // 検索クエリ
+  "query": "string (required)",
+
+  // 検索結果の要約（最大300文字）
+  "summary": "string (required, max 300 chars)",
+
+  // ドキュメント抜粋
+  "documentation": [
+    {
+      // セクションタイトル
+      "section": "string",
+      // 内容の要約（最大200文字）
+      "content_summary": "string (max 200 chars)",
+      // コード例（ある場合）
+      "code_example": "string (optional)",
+      // 関連度
+      "relevance": "string (high|medium|low)"
+    }
+  ],
+
+  // API情報（該当する場合）
+  "api_info": [
+    {
+      // 関数/メソッド名
+      "name": "string",
+      // シグネチャ
+      "signature": "string",
+      // 説明（最大100文字）
+      "description": "string (max 100 chars)"
+    }
+  ],
+
+  // バージョン情報
+  "version_info": {
+    "latest": "string (optional)",
+    "documented": "string (optional)"
+  },
+
+  // 関連リンク
+  "related_links": [
+    {
+      "title": "string",
+      "url": "string"
+    }
+  ]
+}

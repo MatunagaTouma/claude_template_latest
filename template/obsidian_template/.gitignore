@@ -1,0 +1,17 @@
+# Obsidian関連
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.obsidian/plugins/*/data.json
+
+# 一時ファイル
+.DS_Store
+Thumbs.db
+*.tmp
+*.temp
+
+# 個人メモ（必要に応じて）
+# _private/
+
+# Node modules（プラグイン開発時）
+node_modules/

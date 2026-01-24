@@ -1,0 +1,35 @@
+{
+  // Web検索結果の出力フォーマット
+  // Codexはこのフォーマットに従ってJSON5を出力する
+
+  // 検索クエリ
+  "query": "string (required)",
+
+  // 検索結果の要約（最大300文字）
+  "summary": "string (required, max 300 chars)",
+
+  // 検索結果
+  "results": [
+    {
+      // タイトル
+      "title": "string",
+      // URL
+      "url": "string",
+      // 要約（最大200文字）
+      "snippet": "string (max 200 chars)",
+      // 関連度（高い順に並べる）
+      "relevance": "string (high|medium|low)"
+    }
+  ],
+
+  // キーファインディング（重要な発見、最大3つ）
+  "key_findings": [
+    {
+      "finding": "string (max 150 chars)",
+      "source_url": "string"
+    }
+  ],
+
+  // 追加調査が必要な点（オプション）
+  "follow_up_suggestions": ["string"]
+}

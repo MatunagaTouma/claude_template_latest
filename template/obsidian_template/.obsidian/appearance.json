@@ -1,0 +1,9 @@
+{
+  "cssTheme": "Shimmering Focus",
+  "interfaceFontFamily": "游ゴシック",
+  "baseFontSize": 16,
+  "textFontFamily": "UD デジタル 教科書体 NP,游ゴシック",
+  "enabledCssSnippets": [
+    "fixed-tab-width"
+  ]
+}

@@ -1,0 +1,44 @@
+/* タブ基本幅の調整 */
+.workspace .mod-root .workspace-tab-header {
+  flex: none !important;         /* 自動伸縮を無効化 */
+  width: 120px !important;       /* 固定幅を例として150px */
+  max-width: 120px !important;   /* 最大幅も同じに */
+  min-width: 60px !important;   /* 最小幅も同じに */
+  overflow: hidden;              /* 文字が長すぎたら隠す */
+  text-overflow: ellipsis;       /* 省略記号で表示 */
+  white-space: nowrap;           /* 改行なし */
+  position: relative;                 /* ::after を絶対配置するため */
+  padding-left: 0 !important;         /* 端ズレの原因を無くす（必要なら調整） */
+  padding-right: 0 !important;
+  border-right: 1px solid var(--background-modifier-border-focus) !important;
+}
+
+/* タブバー自体を横スクロール可能に */
+.workspace .mod-root .workspace-tab-header-container-inner {
+  overflow-x: auto !important;   /* 横スクロールを許可 */
+  white-space: nowrap !important;/* 横並び維持 */
+}
+
+.workspace .mod-root .workspace-tab-header-inner {
+  padding-left: 2px !important;       /* ← ここを 4–10px で好みに合わせて */
+  padding-right: 8px !important;
+  gap: 6px !important;                /* アイコンと文字の間隔を一定に */
+}
+
+.workspace .mod-root .workspace-tab-header-inner-title {
+  font-size: 12px !important;       /* 少し小さめ（デフォルト13～14px） */
+  line-height: 1.2 !important;      /* 行間を少し詰める */
+  padding:  6px !important;        /* 左右の余白 */
+}
+
+.workspace .mod-root .workspace-tab-header.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0 !important;         /* 端まで */
+  right: 0 !important;        /* 端まで */
+  bottom: 0;
+  height: 1px !important;                /* 好みで 2~3px */
+  background: var(--interactive-accent);
+  border-radius: 0;
+  pointer-events: none;
+}
