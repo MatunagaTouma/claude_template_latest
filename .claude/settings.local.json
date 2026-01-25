@@ -24,7 +24,6 @@
       "Bash(echo:*)",
       "Bash(wezterm cli:*)",
       "Bash(uv sync:*)",
-      "Bash(./focus_wezterm.bat)",
       "Bash(gh repo create:*)",
       "Bash(git push:*)",
       "Bash(git init:*)"

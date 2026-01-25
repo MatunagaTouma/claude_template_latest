@@ -4,7 +4,7 @@
     "pr": "🤖 Generated with Claude Code"
   },
   "env": {
-    "ENABLE_TOOL_SEARCH": "true"
+    "ENABLE_TOOL_SEARCH": "false"
   },
   "permissions": {
     "deny": [
