@@ -864,60 +864,6 @@ def wait_for_lock_release(lock_file_path: Path, timeout: float = 5.0):
     except Exception as e:
         debug_log(f"wait_for_lock_release: error: {e}")
 
-def show_windows_toast(title: str, message: str, app_id: str = "Claude Code") -> bool:
-    """
-    Windowsトースト通知を表示
-
-    Args:
-        title: 通知のタイトル
-        message: 通知のメッセージ
-        app_id: アプリケーションID（デフォルト: "Claude Code"）
-
-    Returns:
-        bool: 成功時True、失敗時False
-    """
-    if sys.platform != 'win32':
-        debug_log("show_windows_toast: Not Windows platform, skipping")
-        return False
-
-    import subprocess
-
-    # PowerShellスクリプト（特殊文字をエスケープ）
-    title_escaped = title.replace('"', '`"').replace("'", "''")
-    message_escaped = message.replace('"', '`"').replace("'", "''")
-
-    ps_script = f'''
-[Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime] | Out-Null
-$Template = [Windows.UI.Notifications.ToastTemplateType]::ToastText02
-$Xml = [Windows.UI.Notifications.ToastNotificationManager]::GetTemplateContent($Template)
-$TextNodes = $Xml.GetElementsByTagName("text")
-$TextNodes.Item(0).AppendChild($Xml.CreateTextNode("{title_escaped}")) | Out-Null
-$TextNodes.Item(1).AppendChild($Xml.CreateTextNode("{message_escaped}")) | Out-Null
-$Toast = [Windows.UI.Notifications.ToastNotification]::new($Xml)
-$Notifier = [Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier("{app_id}")
-$Notifier.Show($Toast)
-'''
-
-    try:
-        result = subprocess.run(
-            ["powershell", "-ExecutionPolicy", "Bypass", "-Command", ps_script],
-            capture_output=True,
-            text=True,
-            timeout=10
-        )
-        if result.returncode == 0:
-            debug_log(f"show_windows_toast: Success - '{title}'")
-            return True
-        else:
-            debug_log(f"show_windows_toast: Failed - {result.stderr}")
-            return False
-    except subprocess.TimeoutExpired:
-        debug_log("show_windows_toast: Timeout")
-        return False
-    except Exception as e:
-        debug_log(f"show_windows_toast: Error - {e}")
-        return False
-
 def speak_windows_tts(text: str, rate: int = 0) -> bool:
     """
     Windows SAPI TTSで音声読み上げ
@@ -964,31 +910,6 @@ $synth.Speak("{text_escaped}")
     except Exception as e:
         debug_log(f"speak_windows_tts: Error - {e}")
         return False
-
-def notify_user(title: str, message: str, speak: bool = True, speak_text: str | None = None) -> dict:
-    """
-    トースト通知 + オプションでTTS読み上げ
-
-    Args:
-        title: 通知のタイトル
-        message: 通知のメッセージ
-        speak: TTSで読み上げるか（デフォルト: True）
-        speak_text: 読み上げテキスト（省略時はmessageを使用）
-
-    Returns:
-        dict: {"toast": bool, "tts": bool} 各機能の成否
-    """
-    result = {"toast": False, "tts": False}
-
-    # トースト通知
-    result["toast"] = show_windows_toast(title, message)
-
-    # TTS読み上げ
-    if speak:
-        tts_text = speak_text if speak_text else message
-        result["tts"] = speak_windows_tts(tts_text)
-
-    return result
 
 def stop_tool_use(message: str):
     """
