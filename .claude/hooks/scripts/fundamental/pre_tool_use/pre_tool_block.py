@@ -37,7 +37,7 @@ def execute(tool_data: dict):
     """
     try:
         log_hook_execution()
-        debug_log("started.")
+        #debug_log("started.")
 
         if not tool_data:
             debug_log("No tool data received")
@@ -99,7 +99,7 @@ def execute(tool_data: dict):
                 stop_tool_use(message)
 
         # Operation is allowed
-        debug_log("finished.")
+        #debug_log("finished.")
 
 
     except Exception as e:
