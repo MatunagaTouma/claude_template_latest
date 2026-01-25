@@ -25,7 +25,7 @@ def main():
     """PreToolUseの全処理を実行"""
     try:
         log_hook_execution()
-        debug_log("started.")
+        #debug_log("started.")
 
         # stdinを1回だけ読み取り、各モジュールに渡す
         tool_data = get_tool_data_from_stdin()
@@ -51,7 +51,7 @@ def main():
 
         # 他のツール用hookはここに追加
 
-        debug_log("finished.")
+        #debug_log("finished.")
 
 
     except Exception as e:
