@@ -22,8 +22,8 @@ except ImportError as e:
     sys.exit(1)
 
 
-# focus_wezterm.batのパス（.pyはVSCode等に関連付けされている場合があるため.batを使用）
-FOCUS_SCRIPT = Path(__file__).parent / "focus_wezterm.bat"
+# focus_wezterm.vbsのパス（.vbsはwscript.exeで実行され、コンソールウィンドウが表示されない）
+FOCUS_SCRIPT = Path(__file__).parent / "focus_wezterm.vbs"
 
 
 def main():

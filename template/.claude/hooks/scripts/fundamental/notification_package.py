@@ -23,9 +23,32 @@ except ImportError as e:
 
 def main():
     """Notificationの全処理を順次実行"""
+    import json
     try:
         log_hook_execution()
         debug_log("started.")
+
+        # stdinからデータを取得
+        hook_data = {}
+        try:
+            input_bytes = sys.stdin.buffer.read()
+            try:
+                input_data = input_bytes.decode('cp932')
+            except UnicodeDecodeError:
+                input_data = input_bytes.decode('utf-8', errors='replace')
+
+            if input_data.strip():
+                hook_data = json.loads(input_data)
+                debug_log(f"notification_type: {hook_data.get('notification_type', 'unknown')}")
+        except Exception as e:
+            debug_log(f"notification stdin error: {e}")
+
+        # idle_promptはStopフックで処理済みなのでスキップ
+        notification_type = hook_data.get("notification_type", "")
+        if notification_type == "idle_prompt":
+            debug_log("idle_prompt: skipped (handled by Stop hook)")
+            debug_log("finished.")
+            return
 
         # noti_notificationを実行（launch_action + .bat方式）
         sys.path.insert(0, str(Path(__file__).parent))

@@ -276,6 +276,13 @@ def focus_wezterm() -> bool:
         import win32con
         import win32process
         import ctypes
+        import time
+
+        # フォーカス前の状態をログ
+        before_hwnd = win32gui.GetForegroundWindow()
+        before_title = win32gui.GetWindowText(before_hwnd)
+        before_class = win32gui.GetClassName(before_hwnd)
+        print(f"DEBUG: Before focus - hwnd={before_hwnd}, class='{before_class}', title='{before_title[:50]}'")
 
         # ウィンドウが最小化されている場合は復元
         if win32gui.IsIconic(hwnd):
@@ -294,8 +301,20 @@ def focus_wezterm() -> bool:
         finally:
             ctypes.windll.user32.AttachThreadInput(foreground_thread_id, target_thread_id, False)
 
-        # 正常動作時のログはコメントアウト
-        # print(f"Wezterm window focused (hwnd={hwnd})")
+        # フォーカス直後の状態をログ
+        after_hwnd = win32gui.GetForegroundWindow()
+        after_title = win32gui.GetWindowText(after_hwnd)
+        after_class = win32gui.GetClassName(after_hwnd)
+        print(f"DEBUG: After focus - hwnd={after_hwnd}, class='{after_class}', title='{after_title[:50]}'")
+        print(f"DEBUG: Target was hwnd={hwnd}, success={after_hwnd == hwnd}")
+
+        # 少し待って再確認（何がフォーカスを奪うか調査）
+        time.sleep(0.5)
+        later_hwnd = win32gui.GetForegroundWindow()
+        later_title = win32gui.GetWindowText(later_hwnd)
+        later_class = win32gui.GetClassName(later_hwnd)
+        print(f"DEBUG: After 0.5s - hwnd={later_hwnd}, class='{later_class}', title='{later_title[:50]}'")
+
         return True
     except Exception as e:
         print(f"ERROR: Failed to set focus: {e}")
