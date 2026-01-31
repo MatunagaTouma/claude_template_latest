@@ -26,7 +26,10 @@
       "Bash(uv sync:*)",
       "Bash(gh repo create:*)",
       "Bash(git push:*)",
-      "Bash(git init:*)"
+      "Bash(git init:*)",
+      "Bash(\"./focus_wezterm_inner.bat\")",
+      "Bash(powershell -NoProfile -Command \"Stop-Process -Id 46720,48020 -Force\")",
+      "Bash(powershell -NoProfile -Command:*)"
     ]
   }
 }
