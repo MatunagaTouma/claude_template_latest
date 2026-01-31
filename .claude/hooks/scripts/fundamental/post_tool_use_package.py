@@ -91,6 +91,14 @@ def main():
                 except Exception as e:
                     debug_log(f"Error in postu_context7_reminder: {e}")
 
+            # postu_codex_execute_reminderを実行（WebSearch, Context7ツール）
+            if tool_name == "WebSearch" or tool_name.startswith("mcp__context7__"):
+                try:
+                    from post_tool_use import postu_codex_execute_reminder
+                    postu_codex_execute_reminder.execute(hook_data)
+                except Exception as e:
+                    debug_log(f"Error in postu_codex_execute_reminder: {e}")
+
             # postu_fix_hook_utilsを実行（Editのみ）
             if tool_name == "Edit":
                 try:
