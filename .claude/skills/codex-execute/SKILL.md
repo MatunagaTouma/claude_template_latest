@@ -1,6 +1,6 @@
 ---
 name: codex-execute
-description: 大きなファイル読み込み、Web検索、context7 MCPをCodexに委託する
+description: 大きなファイル読み込み、Web検索、context7 MCPをするときにこのスキルを実行する。
 allowed-tools: Bash
 ---
 
