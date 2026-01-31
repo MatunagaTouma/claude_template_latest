@@ -42,7 +42,7 @@ except ImportError as e:
 - [ ] `try-except` ブロックで例外を捕捉しているか
 - [ ] エラー時に `log_hook_error(error_msg)` を呼び出しているか
 - [ ] デバッグ出力に `debug_log()` を使用しているか（`print()` ではなく）
-- [ ] PreToolUse/PostToolUse/UserPromptSubmitの場合: `execute()` と `main()` が分離されているか
+- [ ] PreToolUse/PostToolUse/UserPromptSubmitの場合: `execute()` と `main()` が分離されているか。packageの方のファイルで`.execute()`を呼び出すようにしているか。
 
 **正しいパターン**:
 - PreToolUse / PostToolUse / UserPromptSubmit → `chained_loading/for_pretu_postu.md` を参照
