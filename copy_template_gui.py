@@ -10,6 +10,7 @@ Claude Codeプロジェクトテンプレートをコピーする（GUI版）
 import sys
 import json
 import shutil
+import subprocess
 from pathlib import Path
 import tkinter as tk
 from tkinter import filedialog, messagebox
@@ -154,10 +155,26 @@ class TemplateCopyApp:
             messagebox.showerror("エラー", f"hook_path_config.json5 の更新に失敗しました:\n{e}")
             return
 
+        # uv環境のセットアップ（uv sync で .venv を作成）
+        uv_message = ""
+        try:
+            subprocess.run(
+                ["uv", "sync"],
+                cwd=target_path,
+                check=True,
+                capture_output=True,
+                text=True
+            )
+            uv_message = "\n✓ uv sync 完了（.venv 作成済み）"
+        except subprocess.CalledProcessError as e:
+            uv_message = f"\n警告: uv sync に失敗しました: {e.stderr}"
+        except FileNotFoundError:
+            uv_message = "\n警告: uv コマンドが見つかりません。手動で uv sync を実行してください。"
+
         # 成功メッセージ
         messagebox.showinfo(
             "完了",
-            f"✓ テンプレートのコピーが完了しました！\n\n"
+            f"✓ テンプレートのコピーが完了しました！{uv_message}\n\n"
             f"次の手順:\n"
             f"1. Claude Codeで以下のディレクトリを開いてください:\n"
             f"   {target_path}\n\n"

@@ -10,6 +10,7 @@ Claude Codeプロジェクトテンプレートをコピーする（CLI版）
 import sys
 import json
 import shutil
+import subprocess
 from pathlib import Path
 
 
@@ -86,6 +87,22 @@ def main():
     except Exception as e:
         print(f"Error: hook_path_config.json5 の更新に失敗しました: {e}")
         sys.exit(1)
+
+    # uv環境のセットアップ（uv sync で .venv を作成）
+    print(f"\nuv環境をセットアップ中...")
+    try:
+        subprocess.run(
+            ["uv", "sync"],
+            cwd=target_path,
+            check=True,
+            capture_output=True,
+            text=True
+        )
+        print("✓ uv sync 完了（.venv 作成済み）")
+    except subprocess.CalledProcessError as e:
+        print(f"警告: uv sync に失敗しました: {e.stderr}")
+    except FileNotFoundError:
+        print("警告: uv コマンドが見つかりません。手動で uv sync を実行してください。")
 
     print(f"\n{'='*50}")
     print(f"✓ 完了！")
