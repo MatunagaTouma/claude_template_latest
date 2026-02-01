@@ -19,6 +19,7 @@ def main():
     clear_file(get_path_from_config("debug_file"))
     clear_file(get_path_from_config("error_file"))
     clear_file(get_path_from_config("timestamps_file"))
+    clear_file(get_path_from_config("focus_wezterm_log"))
 
     # read_claude_reminderカウンターをリセット
     reset_counter("read_claude_reminder")
