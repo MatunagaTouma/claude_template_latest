@@ -8,12 +8,39 @@ Claude Codeプロジェクトテンプレートをコピーする（GUI版）
     python copy_template_gui.py
 """
 import sys
+import re
 import json
 import shutil
 import subprocess
 from pathlib import Path
 import tkinter as tk
 from tkinter import filedialog, messagebox
+
+
+def load_json5(file_path: Path) -> dict:
+    """JSON5ファイルを読み込む（コメントとtrailing commaを除去）"""
+    with open(file_path, 'r', encoding='utf-8') as f:
+        content = f.read()
+
+    # // コメントを除去
+    content = re.sub(r'//.*$', '', content, flags=re.MULTILINE)
+    # trailing comma を除去（}, や ], の前のカンマ）
+    content = re.sub(r',(\s*[}\]])', r'\1', content)
+
+    return json.loads(content)
+
+
+def save_json5(file_path: Path, data: dict, original_content: str):
+    """JSON5ファイルを保存（コメントを維持しつつ値を更新）"""
+    # vault_path の値だけを更新
+    # 元のファイル構造を維持するため、正規表現で置換
+    new_content = re.sub(
+        r'("vault_path"\s*:\s*)"[^"]*"',
+        rf'\1"{data["obsidian"]["vault_path"]}"',
+        original_content
+    )
+    with open(file_path, 'w', encoding='utf-8') as f:
+        f.write(new_content)
 
 
 class TemplateCopyApp:
@@ -144,13 +171,13 @@ class TemplateCopyApp:
         # hook_path_config.json5 の vault_path を更新
         hook_config_path = target_path / ".claude" / "hooks" / "jsons" / "hook_path_config.json5"
         try:
+            # 元のファイル内容を保持
             with open(hook_config_path, 'r', encoding='utf-8') as f:
-                hook_config = json.load(f)
+                original_content = f.read()
 
+            hook_config = load_json5(hook_config_path)
             hook_config['obsidian']['vault_path'] = vault_name
-
-            with open(hook_config_path, 'w', encoding='utf-8') as f:
-                json.dump(hook_config, f, indent=2, ensure_ascii=False)
+            save_json5(hook_config_path, hook_config, original_content)
         except Exception as e:
             messagebox.showerror("エラー", f"hook_path_config.json5 の更新に失敗しました:\n{e}")
             return

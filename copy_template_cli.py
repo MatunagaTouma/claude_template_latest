@@ -8,27 +8,61 @@ Claude Codeプロジェクトテンプレートをコピーする（CLI版）
     python copy_template_cli.py
 """
 import sys
+import re
 import json
 import shutil
 import subprocess
 import glob as glob_module
 from pathlib import Path
 
+
+def load_json5(file_path: Path) -> dict:
+    """JSON5ファイルを読み込む（コメントとtrailing commaを除去）"""
+    with open(file_path, 'r', encoding='utf-8') as f:
+        content = f.read()
+
+    # // コメントを除去
+    content = re.sub(r'//.*$', '', content, flags=re.MULTILINE)
+    # trailing comma を除去（}, や ], の前のカンマ）
+    content = re.sub(r',(\s*[}\]])', r'\1', content)
+
+    return json.loads(content)
+
+
+def save_json5(file_path: Path, data: dict, original_content: str):
+    """JSON5ファイルを保存（コメントを維持しつつ値を更新）"""
+    # vault_path の値だけを更新
+    # 元のファイル構造を維持するため、正規表現で置換
+    new_content = re.sub(
+        r'("vault_path"\s*:\s*)"[^"]*"',
+        rf'\1"{data["obsidian"]["vault_path"]}"',
+        original_content
+    )
+    with open(file_path, 'w', encoding='utf-8') as f:
+        f.write(new_content)
+
 # タブ補完の設定（Windows では pyreadline3 が必要）
+readline = None
 try:
-    import readline
-    READLINE_AVAILABLE = True
+    import readline as _readline
+    # 必要なメソッドが存在するか確認
+    if hasattr(_readline, 'set_completer') and hasattr(_readline, 'parse_and_bind'):
+        readline = _readline
 except ImportError:
+    pass
+
+if readline is None:
     try:
-        import pyreadline3 as readline
-        READLINE_AVAILABLE = True
+        import pyreadline3 as _pyreadline
+        if hasattr(_pyreadline, 'set_completer') and hasattr(_pyreadline, 'parse_and_bind'):
+            readline = _pyreadline
     except ImportError:
-        READLINE_AVAILABLE = False
+        pass
 
 
 def setup_path_completer():
     """パス補完を設定"""
-    if not READLINE_AVAILABLE:
+    if readline is None:
         return
 
     def path_completer(text, state):
@@ -53,15 +87,17 @@ def setup_path_completer():
             return matches[state]
         return None
 
-    readline.set_completer(path_completer)
-    readline.set_completer_delims(" \t\n;")
-    readline.parse_and_bind("tab: complete")
+    try:
+        readline.set_completer(path_completer)
+        readline.set_completer_delims(" \t\n;")
+        readline.parse_and_bind("tab: complete")
+    except (AttributeError, Exception):
+        # メソッドが使えない場合は補完を無効化
+        pass
 
 
 def main():
     """メイン処理"""
-    print("=== Claude Code テンプレートコピー（CLI版） ===\n")
-
     # パス補完を設定
     setup_path_completer()
 
@@ -121,18 +157,18 @@ def main():
             print(f"Error: obsidian_template/ のリネームに失敗しました: {e}")
             sys.exit(1)
     else:
-        print(f"警告: obsidian_template/ が見つかりませんでした")
+        print("警告: obsidian_template/ が見つかりませんでした")
 
     # hook_path_config.json5 の vault_path を更新
     hook_config_path = target_path / ".claude" / "hooks" / "jsons" / "hook_path_config.json5"
     try:
+        # 元のファイル内容を保持
         with open(hook_config_path, 'r', encoding='utf-8') as f:
-            hook_config = json.load(f)
+            original_content = f.read()
 
+        hook_config = load_json5(hook_config_path)
         hook_config['obsidian']['vault_path'] = vault_name
-
-        with open(hook_config_path, 'w', encoding='utf-8') as f:
-            json.dump(hook_config, f, indent=2, ensure_ascii=False)
+        save_json5(hook_config_path, hook_config, original_content)
 
         print(f"✓ hook_path_config.json5 を更新: vault_path = {vault_name}")
     except Exception as e:
@@ -140,7 +176,7 @@ def main():
         sys.exit(1)
 
     # uv環境のセットアップ（uv sync で .venv を作成）
-    print(f"\nuv環境をセットアップ中...")
+    print("\nuv環境をセットアップ中...")
     try:
         subprocess.run(
             ["uv", "sync"],
@@ -155,15 +191,13 @@ def main():
     except FileNotFoundError:
         print("警告: uv コマンドが見つかりません。手動で uv sync を実行してください。")
 
-    print(f"\n{'='*50}")
-    print(f"✓ 完了！")
-    print(f"{'='*50}")
-    print(f"\n次の手順:")
-    print(f"1. Claude Codeで以下のディレクトリを開いてください:")
-    print(f"   {target_path}")
-    print(f"\n2. 初回起動時に自動的にパスが設定されます")
-    print(f"   （session_start hookが apply_paths.py を実行します）")
-    print(f"\n3. 開発を開始できます！")
+    print("✓ 完了！")
+    print("\n次の手順:")
+    print("1. Claude Codeで以下のディレクトリを開いてください:")
+    print("   {target_path}")
+    print("\n2. 初回起動時に自動的にパスが設定されます")
+    print("   （session_start hookが apply_paths.py を実行します）")
+    print("\n3. 開発を開始できます！")
 
 
 if __name__ == "__main__":
