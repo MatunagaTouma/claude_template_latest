@@ -122,7 +122,7 @@ def write_log(log_entry: str, tool_history_file: Path):
         with open(tool_history_file, "a", encoding="utf-8") as f:
             f.write(log_entry)
 
-        debug_log(f"ログ記録完了: {tool_history_file}")
+        #debug_log(f"ログ記録完了: {tool_history_file}")
 
     except Exception as e:
         debug_log(f"ログファイル書き込みエラー: {str(e)}")

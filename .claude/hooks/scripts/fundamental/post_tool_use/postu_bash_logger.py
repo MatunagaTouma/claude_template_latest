@@ -66,7 +66,7 @@ def write_bash_log(log_entry: str, bash_history_file: Path):
         with open(bash_history_file, "a", encoding="utf-8") as f:
             f.write(log_entry)
 
-        debug_log(f"Bashログ記録完了: {bash_history_file}")
+        #debug_log(f"Bashログ記録完了: {bash_history_file}")
 
     except Exception as e:
         debug_log(f"Bashログファイル書き込みエラー: {str(e)}")

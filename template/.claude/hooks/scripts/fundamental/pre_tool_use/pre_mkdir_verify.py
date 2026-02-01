@@ -137,7 +137,7 @@ def execute(tool_data: dict):
     """
     try:
         log_hook_execution()
-        debug_log("started.")
+        #debug_log("started.")
 
         if not tool_data:
             debug_log("No tool data received, allowing by default")
@@ -153,7 +153,7 @@ def execute(tool_data: dict):
         # チェック実行（ブロック時はstop_tool_useで終了）
         check_mkdir_command(tool_input)
 
-        debug_log("finished.")
+        #debug_log("finished.")
 
     except Exception as e:
         error_msg = f"Unexpected error in execute(): {e}"
