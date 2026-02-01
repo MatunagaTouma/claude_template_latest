@@ -11,17 +11,33 @@ import sys
 import json
 import shutil
 import subprocess
-import readline
 import glob as glob_module
 from pathlib import Path
+
+# タブ補完の設定（Windows では pyreadline3 が必要）
+try:
+    import readline
+    READLINE_AVAILABLE = True
+except ImportError:
+    try:
+        import pyreadline3 as readline
+        READLINE_AVAILABLE = True
+    except ImportError:
+        READLINE_AVAILABLE = False
 
 
 def setup_path_completer():
     """パス補完を設定"""
+    if not READLINE_AVAILABLE:
+        return
+
     def path_completer(text, state):
         # ~ をホームディレクトリに展開
         if text.startswith("~"):
             text = str(Path(text).expanduser())
+
+        # / を \ に変換（Windows対応）
+        text = text.replace("/", "\\")
 
         # 補完候補を取得
         if text:
