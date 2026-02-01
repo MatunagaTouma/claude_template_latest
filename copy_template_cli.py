@@ -11,12 +11,43 @@ import sys
 import json
 import shutil
 import subprocess
+import readline
+import glob as glob_module
 from pathlib import Path
+
+
+def setup_path_completer():
+    """パス補完を設定"""
+    def path_completer(text, state):
+        # ~ をホームディレクトリに展開
+        if text.startswith("~"):
+            text = str(Path(text).expanduser())
+
+        # 補完候補を取得
+        if text:
+            pattern = text + "*"
+        else:
+            pattern = "*"
+
+        matches = glob_module.glob(pattern)
+        # ディレクトリには / を付ける
+        matches = [m + "/" if Path(m).is_dir() else m for m in matches]
+
+        if state < len(matches):
+            return matches[state]
+        return None
+
+    readline.set_completer(path_completer)
+    readline.set_completer_delims(" \t\n;")
+    readline.parse_and_bind("tab: complete")
 
 
 def main():
     """メイン処理"""
     print("=== Claude Code テンプレートコピー（CLI版） ===\n")
+
+    # パス補完を設定
+    setup_path_completer()
 
     # テンプレートディレクトリのパス
     template_dir = Path(__file__).parent / "template"
@@ -26,12 +57,16 @@ def main():
         sys.exit(1)
 
     # ユーザー入力
-    print("コピー先のディレクトリパスを入力してください:")
+    print("コピー先のディレクトリパスを入力してください（絶対パス、~も使用可）:")
     target_dir = input("> ").strip()
 
     if not target_dir:
         print("Error: ディレクトリパスが入力されていません")
         sys.exit(1)
+
+    # / を \ に変換し、~ をホームディレクトリに展開
+    target_dir = target_dir.replace("/", "\\")
+    target_dir = str(Path(target_dir).expanduser())
 
     print("\nObsidian vaultのディレクトリ名を入力してください:")
     vault_name = input("> ").strip()
