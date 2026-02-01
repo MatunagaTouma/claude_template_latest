@@ -1,6 +1,10 @@
 {
+  "attribution": {
+    "commit": "🤖 Generated with Claude Code\n\nCo-Authored-By: Claude <noreply@anthropic.com>",
+    "pr": "🤖 Generated with Claude Code"
+  },
   "env": {
-    "ENABLE_TOOL_SEARCH": "true"
+    "ENABLE_TOOL_SEARCH": "false"
   },
   "permissions": {
     "deny": [
@@ -42,7 +46,7 @@
     ],
     "PreToolUse": [
       {
-        "matcher": "Bash",
+        "matcher": "*",
         "hooks": [
           {
             "type": "command",
@@ -69,6 +73,17 @@
           {
             "type": "command",
             "command": "uv run python .claude/hooks/scripts/fundamental/stop_package.py"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run python .claude/hooks/scripts/fundamental/notification_package.py"
           }
         ]
       }
