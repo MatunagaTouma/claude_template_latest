@@ -9,7 +9,7 @@ from pathlib import Path
 
 try:
     sys.path.insert(0, str(Path(__file__).parent.parent))
-    from hook_utils import log_hook_execution, debug_log, log_hook_error
+    from hook_utils import log_hook_execution, debug_log, log_hook_error, get_obsidian_config
 
 except ImportError as e:
     error_msg = f"Failed to import hook_utils: {e}"
@@ -24,6 +24,13 @@ except ImportError as e:
 def main():
     """Obsidian SessionStartの全処理を順次実行"""
     try:
+        # vault_pathが未設定の場合はスキップ
+        obs_config = get_obsidian_config()
+        vault_path = obs_config.get("vault_path", "").strip() if obs_config else ""
+        if not vault_path:
+            debug_log("Obsidian session_start skipped: vault_path is not configured")
+            return
+
         log_hook_execution()
         debug_log("started.")
 
