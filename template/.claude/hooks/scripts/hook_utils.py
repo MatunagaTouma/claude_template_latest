@@ -788,6 +788,9 @@ def sync_hook_utils_to_subdirs():
     ]
 
     for target_dir in target_dirs:
+        if not target_dir.exists():
+            debug_log(f"sync_hook_utils: skipped (directory not found: {target_dir.name})")
+            continue
         try:
             dest = target_dir / "hook_utils.py"
             shutil.copy2(source, dest)
