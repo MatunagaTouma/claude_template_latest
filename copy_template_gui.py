@@ -43,6 +43,74 @@ def save_json5(file_path: Path, data: dict, original_content: str):
         f.write(new_content)
 
 
+def obsidian_ignore(directory, contents):
+    """copytree用: obsidian関連のディレクトリを除外"""
+    dir_path = Path(directory)
+    ignored = set()
+    if dir_path.name == "scripts" and "obsidian" in contents:
+        ignored.add("obsidian")
+    if "obsidian_template" in contents:
+        ignored.add("obsidian_template")
+    return ignored
+
+
+def clean_obsidian_config(target_path: Path):
+    """コピー後のjson設定ファイルからobsidianエントリを除去"""
+    # 1. settings.json から obsidian 関連の hook エントリを除外
+    settings_path = target_path / ".claude" / "settings.json"
+    if settings_path.exists():
+        with open(settings_path, 'r', encoding='utf-8') as f:
+            settings = json.load(f)
+
+        for event_name in ["SessionStart", "UserPromptSubmit"]:
+            hooks_list = settings.get("hooks", {}).get(event_name, [])
+            for entry in hooks_list:
+                entry["hooks"] = [
+                    h for h in entry.get("hooks", [])
+                    if "obsidian" not in h.get("command", "")
+                ]
+
+        with open(settings_path, 'w', encoding='utf-8') as f:
+            json.dump(settings, f, indent=2, ensure_ascii=False)
+            f.write("\n")
+
+    # 2. hook_path_config.json5 から obsidian セクションを除外
+    hook_config_path = target_path / ".claude" / "hooks" / "jsons" / "hook_path_config.json5"
+    if hook_config_path.exists():
+        with open(hook_config_path, 'r', encoding='utf-8') as f:
+            content = f.read()
+        content = re.sub(
+            r'\n\s*// === Obsidian設定 ===\n\s*"obsidian"\s*:\s*\{[^}]*\{[^}]*\}[^}]*\},?\n',
+            '\n',
+            content,
+            flags=re.DOTALL
+        )
+        with open(hook_config_path, 'w', encoding='utf-8') as f:
+            f.write(content)
+
+    # 3. hook_toggle_config.json5 から obsidian エントリを除外
+    toggle_config_path = target_path / ".claude" / "hooks" / "jsons" / "hook_toggle_config.json5"
+    if toggle_config_path.exists():
+        with open(toggle_config_path, 'r', encoding='utf-8') as f:
+            content = f.read()
+        content = re.sub(r'\s*"obsidian"\s*:\s*false,?', '', content)
+        with open(toggle_config_path, 'w', encoding='utf-8') as f:
+            f.write(content)
+
+    # 4. config_ss_reset_hook_toggle.json5 から obsidian エントリを除外
+    ss_reset_path = target_path / ".claude" / "hooks" / "jsons" / "config_ss_reset_hook_toggle.json5"
+    if ss_reset_path.exists():
+        with open(ss_reset_path, 'r', encoding='utf-8') as f:
+            content = f.read()
+        content = re.sub(
+            r'\s*"obsidian"\s*:\s*\{[^}]*\},?',
+            '',
+            content
+        )
+        with open(ss_reset_path, 'w', encoding='utf-8') as f:
+            f.write(content)
+
+
 class TemplateCopyApp:
     """テンプレートコピーGUIアプリケーション"""
 
@@ -83,7 +151,7 @@ class TemplateCopyApp:
         vault_frame = tk.Frame(self.root)
         vault_frame.pack(fill=tk.X, padx=padx, pady=pady)
 
-        tk.Label(vault_frame, text="Obsidian vault名:", width=20, anchor=tk.W).pack(side=tk.LEFT)
+        tk.Label(vault_frame, text="Obsidian vault名（任意）:", width=20, anchor=tk.W).pack(side=tk.LEFT)
         self.vault_entry = tk.Entry(vault_frame)
         self.vault_entry.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(5, 0))
 
@@ -95,7 +163,7 @@ class TemplateCopyApp:
             "使い方:\n"
             "1. コピー先のディレクトリを選択してください\n"
             "2. Obsidian vaultのディレクトリ名を入力してください\n"
-            "   （例: ahk_v4_obsidian）\n"
+            "   （空欄でObsidian無し）\n"
             "3. 「コピー実行」ボタンをクリックしてください\n"
             "4. 完了後、Claude Codeでそのディレクトリを開いてください"
         )
@@ -133,9 +201,7 @@ class TemplateCopyApp:
             messagebox.showerror("エラー", "コピー先ディレクトリを選択してください")
             return
 
-        if not vault_name:
-            messagebox.showerror("エラー", "Obsidian vault名を入力してください")
-            return
+        use_obsidian = bool(vault_name)
 
         target_path = Path(target_dir)
 
@@ -151,36 +217,44 @@ class TemplateCopyApp:
 
         # テンプレートをコピー
         try:
-            shutil.copytree(self.template_dir, target_path, dirs_exist_ok=True)
+            ignore_func = obsidian_ignore if not use_obsidian else None
+            shutil.copytree(self.template_dir, target_path, dirs_exist_ok=True, ignore=ignore_func)
         except Exception as e:
             messagebox.showerror("エラー", f"テンプレートのコピーに失敗しました:\n{e}")
             return
 
-        # obsidian_template/ をリネーム
-        obsidian_template = target_path / "obsidian_template"
-        if obsidian_template.exists():
-            new_vault_path = target_path / vault_name
+        if use_obsidian:
+            # obsidian_template/ をリネーム
+            obsidian_template = target_path / "obsidian_template"
+            if obsidian_template.exists():
+                new_vault_path = target_path / vault_name
+                try:
+                    obsidian_template.rename(new_vault_path)
+                except Exception as e:
+                    messagebox.showerror("エラー", f"obsidian_template/ のリネームに失敗しました:\n{e}")
+                    return
+            else:
+                messagebox.showwarning("警告", "obsidian_template/ が見つかりませんでした")
+
+            # hook_path_config.json5 の vault_path を更新
+            hook_config_path = target_path / ".claude" / "hooks" / "jsons" / "hook_path_config.json5"
             try:
-                obsidian_template.rename(new_vault_path)
+                with open(hook_config_path, 'r', encoding='utf-8') as f:
+                    original_content = f.read()
+
+                hook_config = load_json5(hook_config_path)
+                hook_config['obsidian']['vault_path'] = vault_name
+                save_json5(hook_config_path, hook_config, original_content)
             except Exception as e:
-                messagebox.showerror("エラー", f"obsidian_template/ のリネームに失敗しました:\n{e}")
+                messagebox.showerror("エラー", f"hook_path_config.json5 の更新に失敗しました:\n{e}")
                 return
         else:
-            messagebox.showwarning("警告", "obsidian_template/ が見つかりませんでした")
-
-        # hook_path_config.json5 の vault_path を更新
-        hook_config_path = target_path / ".claude" / "hooks" / "jsons" / "hook_path_config.json5"
-        try:
-            # 元のファイル内容を保持
-            with open(hook_config_path, 'r', encoding='utf-8') as f:
-                original_content = f.read()
-
-            hook_config = load_json5(hook_config_path)
-            hook_config['obsidian']['vault_path'] = vault_name
-            save_json5(hook_config_path, hook_config, original_content)
-        except Exception as e:
-            messagebox.showerror("エラー", f"hook_path_config.json5 の更新に失敗しました:\n{e}")
-            return
+            # Obsidian不使用: 設定ファイルからobsidianエントリを除去
+            try:
+                clean_obsidian_config(target_path)
+            except Exception as e:
+                messagebox.showerror("エラー", f"Obsidian設定の除去に失敗しました:\n{e}")
+                return
 
         # uv環境のセットアップ（uv sync で .venv を作成）
         uv_message = ""
