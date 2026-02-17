@@ -256,6 +256,24 @@ class TemplateCopyApp:
                 messagebox.showerror("エラー", f"Obsidian設定の除去に失敗しました:\n{e}")
                 return
 
+        # gitリポジトリの初期化
+        git_message = ""
+        git_dir = target_path / ".git"
+        if not git_dir.exists():
+            try:
+                subprocess.run(
+                    ["git", "init"],
+                    cwd=target_path,
+                    check=True,
+                    capture_output=True,
+                    text=True
+                )
+                git_message = "\n✓ git init 完了"
+            except subprocess.CalledProcessError as e:
+                git_message = f"\n警告: git init に失敗しました: {e.stderr}"
+            except FileNotFoundError:
+                git_message = "\n警告: git コマンドが見つかりません。手動で git init を実行してください。"
+
         # uv環境のセットアップ（uv sync で .venv を作成）
         uv_message = ""
         try:
@@ -275,7 +293,7 @@ class TemplateCopyApp:
         # 成功メッセージ
         messagebox.showinfo(
             "完了",
-            f"✓ テンプレートのコピーが完了しました！{uv_message}\n\n"
+            f"✓ テンプレートのコピーが完了しました！{git_message}{uv_message}\n\n"
             f"次の手順:\n"
             f"1. Claude Codeで以下のディレクトリを開いてください:\n"
             f"   {target_path}\n\n"

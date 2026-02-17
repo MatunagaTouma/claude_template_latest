@@ -245,6 +245,23 @@ def main():
         clean_obsidian_config(target_path)
         print("✓ Obsidian関連設定を除去")
 
+    # gitリポジトリの初期化
+    git_dir = target_path / ".git"
+    if not git_dir.exists():
+        try:
+            subprocess.run(
+                ["git", "init"],
+                cwd=target_path,
+                check=True,
+                capture_output=True,
+                text=True
+            )
+            print("✓ git init 完了")
+        except subprocess.CalledProcessError as e:
+            print(f"警告: git init に失敗しました: {e.stderr}")
+        except FileNotFoundError:
+            print("警告: git コマンドが見つかりません。手動で git init を実行してください。")
+
     # uv環境のセットアップ（uv sync で .venv を作成）
     print("\nuv環境をセットアップ中...")
     try:
