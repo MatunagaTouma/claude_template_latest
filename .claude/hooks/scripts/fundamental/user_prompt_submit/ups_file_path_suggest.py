@@ -54,7 +54,7 @@ def load_config() -> dict:
     }
 
     try:
-        config_path = get_path_from_config("scripts_options_file")
+        config_path = get_path_from_config("file_path_suggest_config")
         all_config = load_json5(config_path)
         return all_config.get("ups_file_path_suggest", default)
     except Exception as e:
