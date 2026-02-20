@@ -4,7 +4,8 @@
     "pr": "🤖 Generated with Claude Code"
   },
   "env": {
-    "ENABLE_TOOL_SEARCH": "false"
+    "ENABLE_TOOL_SEARCH": "false",
+    "CLAUDE_BASH_MAINTAIN_PROJECT_WORKING_DIR": "1"
   },
   "permissions": {
     "deny": [
