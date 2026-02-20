@@ -35,12 +35,12 @@ def main():
 
         # session_start_messageを実行
         sys.path.insert(0, str(Path(__file__).parent))
-        from session_start import session_start_message
-        session_start_message.main()
+        from session_start import ss_fundamental_process
+        ss_fundamental_process.main()
 
         # show_project_structureを実行
-        from session_start import show_project_structure
-        show_project_structure.main()
+        from session_start import ss_show_project_structure
+        ss_show_project_structure.main()
 
         # すべてのhook toggleをリセット
         from session_start import ss_reset_hook_toggle

@@ -24,7 +24,7 @@ def main():
     # read_claude_reminderカウンターをリセット
     reset_counter("read_claude_reminder")
 
-    print("Read(CLAUDE.md) を実行してください。")
+    #print("Read(CLAUDE.md) を実行してください。")
 
 if __name__ == "__main__":
     main()

@@ -30,8 +30,8 @@ def main():
 
         # stop_messageを実行
         sys.path.insert(0, str(Path(__file__).parent))
-        from stop import stop_message
-        stop_message.main()
+        from stop import stop_fundamental_process
+        stop_fundamental_process.main()
 
         # stop_notificationを実行（タスク完了通知）
         # 3秒遅延：Claude Codeの回答終了とターミナル描画の間のラグを考慮

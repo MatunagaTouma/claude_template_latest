@@ -54,8 +54,8 @@ def main():
 
         # user_prompt_messageを実行
         sys.path.insert(0, str(Path(__file__).parent))
-        from user_prompt_submit import user_prompt_message
-        user_prompt_message.main()
+        from user_prompt_submit import ups_fundamental_process
+        ups_fundamental_process.main()
 
         # manage_timestampsを実行
         from user_prompt_submit import manage_timestamps

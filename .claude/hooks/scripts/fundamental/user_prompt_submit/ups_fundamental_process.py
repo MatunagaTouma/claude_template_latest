@@ -27,8 +27,8 @@ def main():
     message_counter = get_counter("read_claude_reminder")
 
     if message_counter == 0:
-        print("Read(CLAUDE.md) を実行してください。")
-        print("必要に応じて context7 MCP と Serena MCP を活用してください。")
+        #print("Read(CLAUDE.md) を実行してください。")
+        print("必要に応じて context7 MCP を活用してください。")
 
     # カウンターをインクリメント（0 → 1 → 2 → 0）
     increment_counter("read_claude_reminder")
