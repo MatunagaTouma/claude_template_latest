@@ -18,7 +18,8 @@
   "mcp_control_file": ".claude/hooks/jsons/mcp_control_config.json5",
   "file_split_config": ".claude/hooks/jsons/file_split_config.json5",
   "banned_commands_config": ".claude/hooks/jsons/hook_banned_commands.json5",
-  "scripts_options_file": ".claude/hooks/jsons/scripts_options.json5",
+  "file_path_suggest_config": ".claude/hooks/jsons/file_path_suggest_config.json5",
+  "fundamental_hook_config": ".claude/hooks/jsons/fundamental_hook_config.json5",
   "codex_config": ".claude/hooks/jsons/codex_config.json5",
   "ss_hook_toggle_file": ".claude/hooks/jsons/config_ss_reset_hook_toggle.json5",
 
