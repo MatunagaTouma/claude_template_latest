@@ -16,6 +16,11 @@ workspace-mobile.json
 .claude/hooks/jsons/hook_toggle_config.json5
 .claude/hooks/jsons/bash_statistics.json5
 
+# template/配下は除外しない（clone後にそのまま使えるようにする）
+!template/.claude/hooks/jsons/hook_counters.json5
+!template/.claude/hooks/jsons/hook_toggle_config.json5
+!template/.claude/hooks/jsons/bash_statistics.json5
+
 # MCP設定（プロジェクトスコープ、ローカル環境依存）
 .mcp.json
 
@@ -31,6 +36,7 @@ __pycache__/
 .python-version
 uv.lock
 pyproject.toml
+!template/pyproject.toml
 
 # IDE
 .vscode/

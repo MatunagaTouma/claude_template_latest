@@ -11,11 +11,6 @@ ups_lock
 workspace.json
 workspace-mobile.json
 
-# hook設定（ローカル環境依存）
-.claude/hooks/jsons/hook_counters.json5
-.claude/hooks/jsons/hook_toggle_config.json5
-.claude/hooks/jsons/bash_statistics.json5
-
 # MCP設定（プロジェクトスコープ、ローカル環境依存）
 .mcp.json
 
@@ -30,7 +25,6 @@ __pycache__/
 # uv
 .python-version
 uv.lock
-pyproject.toml
 
 # IDE
 .vscode/

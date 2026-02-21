@@ -1,0 +1,13 @@
+{
+  "sessions": [],
+  "aggregated": {},
+  "summary": {
+    "total_sessions": 0,
+    "total_executions": 0,
+    "unique_commands": 0,
+    "total_tokens": 0,
+    "top_5_commands": []
+  },
+  "last_updated": null,
+  "current_session_id": null
+}

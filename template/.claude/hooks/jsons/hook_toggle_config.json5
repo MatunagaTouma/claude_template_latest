@@ -1,0 +1,5 @@
+{
+  "obsidian": false,
+  "notification": true,
+  "comment": "hookのトグル状態を管理するファイル。各hookをtrueに設定すると有効化されます。notification: タスク完了/入力待ち時のトースト通知とTTS読み上げ"
+}

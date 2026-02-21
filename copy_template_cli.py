@@ -254,7 +254,8 @@ def main():
                 cwd=target_path,
                 check=True,
                 capture_output=True,
-                text=True
+                text=True,
+                encoding="utf-8"
             )
             print("✓ git init 完了")
         except subprocess.CalledProcessError as e:
@@ -270,13 +271,29 @@ def main():
             cwd=target_path,
             check=True,
             capture_output=True,
-            text=True
+            text=True,
+            encoding="utf-8"
         )
         print("✓ uv sync 完了（.venv 作成済み）")
     except subprocess.CalledProcessError as e:
         print(f"警告: uv sync に失敗しました: {e.stderr}")
     except FileNotFoundError:
         print("警告: uv コマンドが見つかりません。手動で uv sync を実行してください。")
+
+    # .gitignoreにローカル環境依存ファイルのignoreルールを追記
+    gitignore_path = target_path / ".gitignore"
+    append_lines = (
+        "\n# hook設定（ローカル環境依存）\n"
+        ".claude/hooks/jsons/hook_counters.json5\n"
+        ".claude/hooks/jsons/hook_toggle_config.json5\n"
+        ".claude/hooks/jsons/bash_statistics.json5\n"
+        "\n# uv\n"
+        "pyproject.toml\n"
+    )
+    if gitignore_path.exists():
+        with open(gitignore_path, "a", encoding="utf-8") as f:
+            f.write(append_lines)
+        print("✓ .gitignore にローカル環境依存ファイルのignoreルールを追記")
 
     print("✓ 完了！")
     print("\n次の手順:")
